@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Переплёт: книги и канцтовары</title>
+<meta name="claude:search" content="Учебный интернет-магазин книг и канцтоваров «Переплёт»: каталог с картинками, поиск, корзина и страницы о магазине, доставке и контактах. Яркий дизайн с книжной полкой.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ea;--card:#fff;--ink:#17352a;--g:#1f4d3a;--o:#e07a3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10211a;--card:#1a3128;--ink:#eef3ea;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10211a;--card:#1a3128;--ink:#eef3ea;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Golos Text',sans-serif}
+h1,h2{font-family:Unbounded,sans-serif;line-height:1.2}h1{font-size:clamp(28px,6vw,54px)}
+main,nav{max-width:1000px;margin:auto;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center}nav a{color:var(--ink);text-decoration:none}nav a.on{border-bottom:3px solid var(--o)}nav b{font-family:Unbounded;margin-right:auto}
+button,.btn{font:600 15px 'Golos Text',sans-serif;background:var(--o);color:#17241d;border:0;border-radius:30px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.f button{background:var(--card);color:var(--ink)}.f button.on{background:var(--g);color:#fff}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+input,textarea{font:inherit;padding:10px;border:1px solid var(--g);border-radius:8px;background:var(--card);color:var(--ink);width:100%;max-width:420px;display:block;margin-bottom:10px}
+.shelf{display:flex;align-items:flex-end;gap:6px;border-bottom:14px solid #9a6a43;padding:0 8px;overflow-x:auto}
+.shelf a{writing-mode:vertical-rl;color:#fff;text-decoration:none;font-weight:600;padding:16px 12px;border-radius:6px 6px 0 0;transition:translate .2s}.shelf a:hover{translate:0 -10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.item{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column}.item svg{width:100%;border-radius:10px}.item h3{margin:10px 0 0;font-size:17px}.item p{margin:4px 0 10px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+section{display:none}section.on{display:block}
+</style></head><body>
+<nav><b>Переплёт</b><a href="#home">Главная</a><a href="#about">О магазине</a><a href="#catalog">Каталог</a><a href="#delivery">Доставка и оплата</a><a href="#contacts">Контакты</a><a href="#cart">Корзина (<span id="n">0</span>)</a></nav>
+<main>
+<section id="home"><h1>Всё начинается с чистой страницы</h1><p>Книги и канцтовары для учёбы, работы и творчества с доставкой по Кыргызстану.</p><p><a class="btn" href="#catalog">Смотреть каталог</a></p><p>Выберите полку:</p><div class="shelf" id="shelf"></div><h2>Хиты</h2><div class="grid" id="hits"></div></section>
+<section id="about"><h1>О магазине</h1><p>Мы помогаем учиться, читать и творить. Подбираем качественные и доступные товары и собираем наборы для школьников и студентов.</p></section>
+<section id="catalog"><h1>Каталог</h1><input id="q" placeholder="Поиск по названию" aria-label="Поиск"><div class="f" id="f"></div><div class="grid" id="list"></div></section>
+<section id="delivery"><h1>Доставка и оплата</h1><h2>Доставка</h2><p>По Бишкеку 1–2 дня, 150 сом, от 2000 сом бесплатно. По Кыргызстану 2–5 дней по тарифу службы доставки. Самовывоз бесплатный.</p><h2>Оплата</h2><p>Наличными, картой или переводом по QR.</p></section>
+<section id="contacts"><h1>Контакты</h1><p>Телефон: [ваш номер]<br>Email: [ваш email]<br>Instagram: [ваш аккаунт]<br>Самовывоз: [адрес], ежедневно 10:00–19:00</p></section>
+<section id="cart"><h1>Корзина</h1><div id="c"></div><form id="o"><input required placeholder="Имя"><input required type="tel" placeholder="Телефон"><textarea required placeholder="Адрес доставки"></textarea><button>Оформить заказ</button></form><p id="ok" role="status"></p></section>
+</main>
+<script>
+const P=[['«Джамиля»','Книги',350,'Повесть Ч. Айтматова о любви и выборе','b','#b5473a'],['«Маленький принц»','Книги',390,'Сказка-притча А. де Сент-Экзюпери','b','#2d4f8a'],['«Атомные привычки»','Книги',650,'Дж. Клир о силе маленьких шагов','b','#c98a1b'],['Тетрадь А5','Тетради и планеры',90,'96 листов в клетку','n','#3a8f7a'],['Ежедневник А5','Тетради и планеры',420,'Недатированный, с закладкой','n','#7a4b8f'],['Гелевые ручки, 6 шт.','Письмо',180,'Тонкая линия, разные цвета','p','#2d6f9a'],['Маркеры, 4 шт.','Письмо',220,'Пастельные выделители','m','#d9668a'],['Скетчбук А4','Творчество',380,'60 плотных листов','n','#c4603a'],['Карандаши, 24 шт.','Творчество',450,'Цветные, мягкий грифель','p','#4f7a32'],['Пенал','Аксессуары',320,'Два отделения на молнии','z','#4a5a9f']];
+const C=['#e5533d','#f2b632','#3a8fd0','#4fa55b','#a45bb5','#ef8fa8'];
+function art([,,,,t,c]){let s='';
+if(t=='b')s=`<rect x="58" y="18" width="92" height="124" rx="5" fill="${c}"/><rect x="58" y="18" width="12" height="124" fill="#0004"/><circle cx="110" cy="68" r="22" fill="#fff8"/><path d="M85 108h50M95 120h30" stroke="#fff" stroke-width="5"/>`;
+if(t=='n'){s=`<rect x="55" y="18" width="95" height="124" rx="10" fill="${c}"/><rect x="125" y="18" width="7" height="124" fill="#0005"/><rect x="70" y="40" width="45" height="28" fill="#fff"/>`;for(let i=0;i<7;i++)s+=`<circle cx="55" cy="${32+i*16}" r="5" fill="none" stroke="#555" stroke-width="3"/>`}
+if(t=='p'||t=='m'){const k=t=='m'?4:6,w=t=='m'?24:14;for(let i=0;i<k;i++){const x=100-k*(w+5)/2+i*(w+5),f=C[i];s+=`<g transform="rotate(${(i-k/2)*3} ${x} 140)"><rect x="${x}" y="45" width="${w}" height="95" rx="4" fill="${f}"/><path d="M${x} 45L${x+w/2} 20L${x+w} 45Z" fill="${t=='m'?f:'#e8c9a0'}"/></g>`}}
+if(t=='z')s=`<rect x="30" y="50" width="140" height="70" rx="32" fill="${c}"/><path d="M45 74h110" stroke="#fff" stroke-width="4" stroke-dasharray="4 3"/><rect x="147" y="72" width="9" height="24" rx="3" fill="#f2b632"/>`;
+return `<svg viewBox="0 0 200 160" role="img" aria-label="Рисунок товара"><rect width="200" height="160" fill="${c}" opacity=".18"/>${s}</svg>`}
+const $=i=>document.getElementById(i);let cart=[],cat='Все';
+try{cart=JSON.parse(localStorage.cart||'[]').filter(i=>P[i])}catch(e){}
+const card=(p)=>`<article class="item">${art(p)}<h3>${p[0]}</h3><p>${p[3]}</p><div class="row"><b>${p[2]} сом</b><button data-add="${P.indexOf(p)}">В корзину</button></div></article>`;
+const cats=['Все',...new Set(P.map(p=>p[1]))];
+function list(){const q=$('q').value.toLowerCase(),r=P.filter(p=>(cat=='Все'||p[1]==cat)&&p[0].toLowerCase().includes(q));$('list').innerHTML=r.map(card).join('')||'<p>Ничего не найдено. Измените запрос или выберите «Все».</p>';$('f').innerHTML=cats.map(c=>`<button data-cat="${c}" class="${c==cat?'on':''}">${c}</button>`).join('')}
+function draw(){$('n').textContent=cart.length;const sum=cart.reduce((a,i)=>a+P[i][2],0),d=sum>=2000||!sum?0:150;
+$('c').innerHTML=cart.length?cart.map((i,k)=>`<p class="row"><span>${P[i][0]}, ${P[i][2]} сом</span><button data-del="${k}">Убрать</button></p>`).join('')+`<p>Доставка по Бишкеку: ${d} сом<br><b>Итого: ${sum+d} сом</b></p>`:'<p>Корзина пуста. <a class="btn" href="#catalog">Выбрать товары</a></p>';$('o').hidden=!cart.length;try{localStorage.cart=JSON.stringify(cart)}catch(e){}}
+function go(){let h=location.hash.slice(1);if(!document.querySelector('section#'+CSS.escape(h||'home')))h='home';h=h||'home';document.querySelectorAll('section').forEach(s=>s.className=s.id==h?'on':'');document.querySelectorAll('nav a').forEach(a=>a.className=a.hash=='#'+h?'on':'');scrollTo(0,0)}
+$('shelf').innerHTML=cats.slice(1).concat(cats.slice(1)).map((c,i)=>`<a href="#catalog" data-cat="${c}" style="background:${P[i%10][5]};height:${170+(i*37)%70}px">${c}</a>`).join('');
+$('hits').innerHTML=[0,2,7,8].map(i=>card(P[i])).join('');
+document.onclick=e=>{const d=e.target.dataset;if(d.add){cart.push(+d.add);$('ok').textContent='';draw();e.target.textContent='Добавлено'}if(d.del){cart.splice(+d.del,1);draw()}if(d.cat){cat=d.cat;$('q').value='';list()}};
+$('q').oninput=list;$('o').onsubmit=e=>{e.preventDefault();cart=[];e.target.reset();draw();$('ok').textContent='Заказ оформлен. Это учебный сайт, поэтому заказ никуда не отправляется.'};
+onhashchange=go;list();draw();go();
+</script></body></html>
